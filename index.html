@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords"
+        content="AI Hackathon, HackVerse, Coding Competition, AI Projects, Machine Learning, Deep Learning">
+    <meta name="author" content="HackVerse AI Team">
+    <title>HackVerse AI 2026 | Next-Gen Hackathon</title>
+    <meta name="description"
+        content="HackVerse AI 2026 - Join the premier AI-driven hackathon. Surpass the future with next-level innovation.">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="HackVerse AI 2026">
+    <meta property="og:description"
+        content="Join the premier AI hackathon. Surpass the future with next-level innovation.">
+    <meta property="og:image" content="preview.png">
+    <meta property="og:url" content="https://hackverseai2026.com">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico">
+    <!-- Google Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Loading State -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2>Loading HackVerse AI...</h2>
+    </div>
+
+    <noscript>
+        <div style="padding:2rem;text-align:center;background:var(--primary-bg);color:var(--text-primary);z-index:10000;position:relative;">
+            <h2>⚠️ JavaScript Required</h2>
+            <p>Please enable JavaScript to experience HackVerse AI fully.</p>
+        </div>
+    </noscript>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="HackVerse AI Home">HackVerse <span
+                    class="accent-blue">AI</span></a>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" aria-label="Home page">Home</a>
+                <a href="#about" class="nav-link" aria-label="About section">About</a>
+                <a href="#tracks" class="nav-link" aria-label="Hackathon tracks">Tracks</a>
+                <a href="#timeline" class="nav-link" aria-label="Event timeline">Timeline</a>
+                <a href="#prizes" class="nav-link" aria-label="Prizes">Prizes</a>
+                <a href="#faq" class="nav-link" aria-label="FAQ">FAQ</a>
+                <a href="#register" class="btn btn-primary nav-btn" aria-label="Navigate to Registration">Register</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <canvas id="hero-particles" aria-hidden="true"></canvas>
+            <div class="hero-content fade-in-up">
+                <div class="hero-badge">🚀 The Future of AI Innovation</div>
+                <h1 class="hero-title">HackVerse <span class="accent-purple">AI</span> 2026</h1>
+                <p class="hero-tagline">Architect the extraordinary. Build tomorrow's AI solutions in a 48-hour
+                    challenge designed for visionaries.</p>
+
+                <div class="countdown-container">
+                    <div class="cd-box" aria-label="Days remaining"><span id="days">00</span>
+                        <p>Days</p>
+                    </div>
+                    <div class="cd-box" aria-label="Hours remaining"><span id="hours">00</span>
+                        <p>Hours</p>
+                    </div>
+                    <div class="cd-box" aria-label="Minutes remaining"><span id="mins">00</span>
+                        <p>Minutes</p>
+                    </div>
+                    <div class="cd-box" aria-label="Seconds remaining"><span id="secs">00</span>
+                        <p>Seconds</p>
+                    </div>
+                </div>
+
+                <div class="hero-ctas">
+                    <a href="#register" class="btn btn-primary glow-btn" aria-label="Scroll down to register">Register
+                        Now</a>
+                    <a href="#tracks" class="btn btn-secondary glow-btn"
+                        aria-label="Scroll down to explore tracks">Explore Tracks</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <a href="#about" aria-label="Scroll to About section"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <!-- Live Stats Dashboard -->
+        <section id="stats" class="section stats">
+            <div class="container view-anim">
+                <div class="stats-container glass">
+                    <div class="stat-box" aria-label="Total Participants Stat">
+                        <h3 id="participantsCount" class="stat-number accent-blue">0</h3>
+                        <p><span class="live-badge">LIVE</span> Participants</p>
+                    </div>
+                    <div class="stat-box" aria-label="Teams Formed Stat">
+                        <h3 id="teamsCount" class="stat-number accent-purple">0</h3>
+                        <p>Teams Formed</p>
+                    </div>
+                    <div class="stat-box" aria-label="Submissions Stat">
+                        <h3 id="submissionsCount" class="stat-number accent-blue">0</h3>
+                        <p>Submissions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about">
+            <div class="container view-anim">
+                <h2 class="section-title">About the <span class="accent-blue">Mission</span></h2>
+                <div class="about-grid">
+                    <div class="about-card glass">
+                        <div class="icon-wrapper"><i class="fas fa-brain"></i></div>
+                        <h3>AI First</h3>
+                        <p>Push the boundaries of Machine Learning and Deep Learning. HackVerse AI is dedicated to
+                            next-generation AI solutions.</p>
+                    </div>
+                    <div class="about-card glass">
+                        <div class="icon-wrapper"><i class="fas fa-network-wired"></i></div>
+                        <h3>Global Talent</h3>
+                        <p>Connect with top-tier developers, designers, and innovators from across the globe in an
+                            immersive virtual environment.</p>
+                    </div>
+                    <div class="about-card glass">
+                        <div class="icon-wrapper"><i class="fas fa-rocket"></i></div>
+                        <h3>Rapid Innovation</h3>
+                        <p>48 hours to ideate, prototype, and build. Access cutting-edge APIs, mentor support, and
+                            exclusive workshops.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themes / Tracks Section -->
+        <section id="tracks" class="section tracks">
+            <div class="container view-anim">
+                <h2 class="section-title">Hackathon <span class="accent-purple">Tracks</span></h2>
+                <p class="section-subtitle">Choose your domain. Click to generate an AI project idea.</p>
+                <div class="tracks-grid">
+                    <div class="track-card glass ai-idea-trigger" data-track="GenAI"
+                        aria-label="Flip Generative AI card" role="button" tabindex="0">
+                        <div class="track-front">
+                            <i class="fas fa-robot track-icon blue"></i>
+                            <h3>Generative AI</h3>
+                            <p>Build tools that create, compose, and imagine.</p>
+                        </div>
+                        <div class="track-back">
+                            <h4>AI Idea:</h4>
+                            <p class="idea-text">Click to generate...</p>
+                            <button class="btn btn-small btn-ai"
+                                aria-label="Generate AI Idea for General AI Track">Generate Idea <i
+                                    class="fas fa-wand-magic-sparkles"></i></button>
+                        </div>
+                    </div>
+                    <div class="track-card glass ai-idea-trigger" data-track="HealthTech"
+                        aria-label="Flip HealthTech AI card" role="button" tabindex="0">
+                        <div class="track-front">
+                            <i class="fas fa-heartbeat track-icon purple"></i>
+                            <h3>HealthTech AI</h3>
+                            <p>Revolutionize diagnostics, care, and wellness.</p>
+                        </div>
+                        <div class="track-back">
+                            <h4>AI Idea:</h4>
+                            <p class="idea-text">Click to generate...</p>
+                            <button class="btn btn-small btn-ai"
+                                aria-label="Generate AI Idea for Health Tech Track">Generate Idea <i
+                                    class="fas fa-wand-magic-sparkles"></i></button>
+                        </div>
+                    </div>
+                    <div class="track-card glass ai-idea-trigger" data-track="FinTech" aria-label="Flip FinTech AI card"
+                        role="button" tabindex="0">
+                        <div class="track-front">
+                            <i class="fas fa-chart-line track-icon green"></i>
+                            <h3>FinTech AI</h3>
+                            <p>Predictive analytics, blockchain, and smart contracts.</p>
+                        </div>
+                        <div class="track-back">
+                            <h4>AI Idea:</h4>
+                            <p class="idea-text">Click to generate...</p>
+                            <button class="btn btn-small btn-ai"
+                                aria-label="Generate AI Idea for Fin Tech Track">Generate Idea <i
+                                    class="fas fa-wand-magic-sparkles"></i></button>
+                        </div>
+                    </div>
+                    <div class="track-card glass ai-idea-trigger" data-track="EduTech" aria-label="Flip EduTech AI card"
+                        role="button" tabindex="0">
+                        <div class="track-front">
+                            <i class="fas fa-graduation-cap track-icon orange"></i>
+                            <h3>EduTech AI</h3>
+                            <p>Personalized learning algorithms and smart tutors.</p>
+                        </div>
+                        <div class="track-back">
+                            <h4>AI Idea:</h4>
+                            <p class="idea-text">Click to generate...</p>
+                            <button class="btn btn-small btn-ai"
+                                aria-label="Generate AI Idea for Edu Tech Track">Generate Idea <i
+                                    class="fas fa-wand-magic-sparkles"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section timeline">
+            <div class="container view-anim">
+                <h2 class="section-title">Event <span class="accent-blue">Timeline</span></h2>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass">
+                            <h3>Registration Opens</h3>
+                            <p class="date">October 1, 2026</p>
+                            <p>Secure your spot and form your ultimate team early.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass">
+                            <h3>Opening Ceremony</h3>
+                            <p class="date">November 10, 2026 - 10:00 AM</p>
+                            <p>Kickoff keynote, track deep-dives, and team building.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass">
+                            <h3>Hacking Phase</h3>
+                            <p class="date">Nov 10 - Nov 12</p>
+                            <p>48 hours of uninterrupted building, mingling with mentors.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-dot pulse-dot"></div>
+                        <div class="timeline-content glass highlight-border">
+                            <h3>Submission Deadline</h3>
+                            <p class="date">November 12, 2026 - 10:00 AM</p>
+                            <p>Pencils down! Submit your projects, repos, and demo videos.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass">
+                            <h3>Closing & Awards</h3>
+                            <p class="date">November 13, 2026</p>
+                            <p>Live judging panel, feedback, and the grand prize announcements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prizes Section -->
+        <section id="prizes" class="section prizes">
+            <div class="container view-anim">
+                <h2 class="section-title">Epic <span class="accent-purple">Prizes</span></h2>
+                <div class="prizes-grid">
+                    <div class="prize-card glass silver">
+                        <div class="prize-icon"><i class="fas fa-medal"></i></div>
+                        <h3>Runner Up</h3>
+                        <p class="prize-amount">$5,000</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Azure Credits</li>
+                            <li><i class="fas fa-check"></i> Mentorship Sessions</li>
+                        </ul>
+                    </div>
+                    <div class="prize-card glass gold pulse">
+                        <div class="prize-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Grand Prize</h3>
+                        <p class="prize-amount">$15,000</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> VIP Tech Tickets</li>
+                            <li><i class="fas fa-check"></i> VCs Introductions</li>
+                            <li><i class="fas fa-check"></i> Exclusive Swag Box</li>
+                        </ul>
+                    </div>
+                    <div class="prize-card glass bronze">
+                        <div class="prize-icon"><i class="fas fa-award"></i></div>
+                        <h3>Second Runner Up</h3>
+                        <p class="prize-amount">$2,500</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i> AWS Credits</li>
+                            <li><i class="fas fa-check"></i> Premium Swag</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard-section" class="section leaderboard">
+            <div class="container view-anim">
+                <h2 class="section-title">Top <span class="accent-blue">Teams</span></h2>
+                <div class="leaderboard-container glass">
+                    <ul id="leaderboard" class="leaderboard-list">
+                        <!-- Leaderboard items injected via JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section faq">
+            <div class="container view-anim">
+                <h2 class="section-title">Curious? <span class="accent-blue">FAQ</span></h2>
+                <div class="faq-accordion">
+                    <div class="faq-item glass">
+                        <button class="faq-question" aria-label="Expand Who can participate FAQ">
+                            Who can participate?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>HackVerse AI is open to everyone! Whether you are a student, professional, or self-taught
+                                enthusiast, as long as you have a passion for building AI solutions, you are welcome.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass">
+                        <button class="faq-question" aria-label="Expand How much does it cost FAQ">
+                            How much does it cost?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Zero. Zip. Nada. HackVerse AI is completely free for all accepted participants.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass">
+                        <button class="faq-question" aria-label="Expand What if I dont have a team FAQ">
+                            What if I don't have a team?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No problem! We will have a dedicated team-building session and Discord channels before
+                                the event kicks off so you can find like-minded hackers.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass">
+                        <button class="faq-question" aria-label="Expand Who owns the intellectual property FAQ">
+                            Who owns the intellectual property?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You do! You and your team retain full ownership of whatever you create during the
+                                hackathon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="section register">
+            <div class="container view-anim">
+                <div class="register-wrapper glass">
+                    <div class="register-content">
+                        <h2>Ready to <span class="accent-purple">Innovate?</span></h2>
+                        <p>Join thousands of builders. Secure your early access now.</p>
+                        <form id="registration-form" class="reg-form">
+                            <div class="input-group">
+                                <label for="reg-name" class="visually-hidden">Full Name</label>
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="reg-name" placeholder="Full Name" required
+                                    aria-label="Full Name input field">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-email" class="visually-hidden">Email Address</label>
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="reg-email" placeholder="Email Address" required
+                                    aria-label="Email Address input field">
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-role" class="visually-hidden">Select Role</label>
+                                <i class="fas fa-code"></i>
+                                <select id="reg-role" required aria-label="Select your role from dropdown">
+                                    <option value="" disabled selected>Select Your Role</option>
+                                    <option value="dev">Developer</option>
+                                    <option value="design">Designer</option>
+                                    <option value="data">Data Scientist</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="submit-btn" class="btn btn-primary btn-block glow-btn"
+                                aria-label="Submit Waitlist form">
+                                <span>Join the Waitlist</span>
+                            </button>
+                        </form>
+                        <div id="form-success" class="form-success hidden">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Registration Successful!</h3>
+                            <p>Check your email for the next steps.</p>
+                        </div>
+                    </div>
+                    <!-- Recent Registrations Sidebar -->
+                    <div class="recent-users-sidebar glass">
+                        <h3><i class="fas fa-users"></i> Recent Registrations</h3>
+                        <ul id="recentUsers" class="recent-users-list">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+                    <div class="register-image">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=800"
+                            alt="AI Abstract" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#home" class="logo" aria-label="Return to Hero Page via Logo">HackVerse <span
+                            class="accent-blue">AI</span></a>
+                    <p>Empowering the next generation of AI pioneers. Build the future with us.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about" aria-label="Footer link to About section">About</a></li>
+                        <li><a href="#tracks" aria-label="Footer link to Tracks section">Tracks</a></li>
+                        <li><a href="#prizes" aria-label="Footer link to Prizes section">Prizes</a></li>
+                        <li><a href="#faq" aria-label="Footer link to FAQ section">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Visit our Discord"><i class="fab fa-discord"></i></a>
+                        <a href="#" aria-label="Visit our Twitter profile"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Visit our Github repository"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Visit our LinkedIn network"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HackVerse AI. All rights reserved.</p>
+                <a href="#home" class="scroll-top" aria-label="Scroll to top of the page"><i
+                        class="fas fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Floating UI -->
+    <div class="chatbot-widget">
+        <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open AI Assistant">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window glass hidden" id="chatbot-window">
+            <div class="chat-header">
+                <div class="chat-agentInfo">
+                    <i class="fas fa-robot chat-avatar"></i>
+                    <div>
+                        <h4>Nova AI</h4>
+                        <span>AI Assistant</span>
+                    </div>
+                </div>
+                <button id="chat-close" aria-label="Close Assistant window"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg bot">
+                    <p>Hello hacker! 👋 I'm Nova, your HackVerse AI assistant. Have any questions about the tracks,
+                        rules, or prizes?</p>
+                </div>
+                <!-- Dynamic messages go here -->
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask me anything..."
+                    aria-label="Message Input for Assistant">
+                <button type="button" id="chat-send" aria-label="Send Assistant message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
